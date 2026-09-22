@@ -1,0 +1,69 @@
+<!-- filepath: c:\coding\MONGO3\views\index.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini WhatsApp</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <div class="header-row">
+                <div>
+                    <p class="eyebrow">Message archive</p>
+                    <h1>All chats</h1>
+                </div>
+
+                <a class="button" href="/chats/new">New chat</a>
+            </div>
+
+            <p class="subtitle">A small collection of recent conversations.</p>
+        </header>
+
+        <section class="chat-list" aria-label="Chat messages">
+            <% if (chats.length === 0) { %>
+                <p class="empty-state">
+                    No chats yet. Create your first conversation.
+                </p>
+            <% } else { %>
+                <% chats.forEach(chat => { %>
+                    <article class="chat">
+                        <div class="chat-meta">
+                            <strong><%= chat.from %></strong>
+                            <span>to <%= chat.to %></span>
+                            <time>
+                                <%= chat.created_at
+                                    ? new Date(chat.created_at).toLocaleString()
+                                    : "No date" %>
+                            </time>
+                        </div>
+
+                        <p class="message"><%= chat.msg %></p>
+
+                        <div class="chat-actions">
+                            <a href="/chats/<%= chat._id %>/edit">
+                                Edit
+                            </a>
+
+                            <form
+                                action="/chats/<%= chat._id %>/delete"
+                                method="POST"
+                                style="display: inline;"
+                            >
+                                <button
+                                    type="submit"
+                                    onclick="return confirm('Delete this chat?')"
+                                >
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                <% }) %>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>
